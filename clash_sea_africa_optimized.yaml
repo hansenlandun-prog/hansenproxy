@@ -1,0 +1,441 @@
+mixed-port: 7890
+allow-lan: true
+bind-address: 0.0.0.0
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+unified-delay: true
+tcp-concurrent: true
+dns:
+  enable: true
+  ipv6: false
+  listen: 127.0.0.1:1053
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  use-hosts: true
+  fake-ip-filter:
+  - +.lan
+  - '*.lan'
+  - lan
+  - +.local
+  - '*.local'
+  - local
+  - +.localhost
+  - '*.localhost'
+  - localhost
+  - +.home.arpa
+  - '*.home.arpa'
+  - home.arpa
+  - +.ts.net
+  - '*.ts.net'
+  - dns.msftncsi.com
+  - www.msftncsi.com
+  - www.msftconnecttest.com
+  - captive.apple.com
+  - connectivitycheck.gstatic.com
+  - capcheck.googleusercontent.com
+  - detectportal.firefox.com
+  - nmcheck.gnome.org
+  - network-test.debian.org
+  - +.pool.ntp.org
+  - '*.pool.ntp.org'
+  - pool.ntp.org
+  - time.apple.com
+  - time.asia.apple.com
+  - time.windows.com
+  - time.nist.gov
+  - ntp.aliyun.com
+  - ntp.tencent.com
+  - stun.l.google.com
+  - stun.qq.com
+  - stun.miwifi.com
+  - global.stun.playstation.net
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  fallback:
+  - 8.8.8.8
+  - 1.1.1.1
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+    - 0.0.0.0/8
+    - 10.0.0.0/8
+    - 100.64.0.0/10
+    - 127.0.0.0/8
+    - 169.254.0.0/16
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+    - 198.18.0.0/15
+    - 224.0.0.0/4
+    - 240.0.0.0/4
+proxies:
+- name: 🇯🇵 日本.D | 直连 | Japan East
+  type: trojan
+  server: trojan-2-perfn5.japaneast.azurecontainer.io
+  port: 443
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: jpd.cloud-services.top
+  skip-cert-verify: true
+- name: 🇭🇰 香港.D | 直连 | East Asia
+  type: trojan
+  server: 20.255.118.142
+  port: 443
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: hkdd.cloud-services.top
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡.D | 直连 | Southeast Asia
+  type: trojan
+  server: trojan-164-7lr3wg.southeastasia.azurecontainer.io
+  port: 443
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: sgddddaz.cloud-services.top
+  skip-cert-verify: true
+- name: 🇺🇸 美国.D | 直连 | West US
+  type: trojan
+  server: 20.245.217.60
+  port: 443
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: usd.cloud-services.top
+  skip-cert-verify: false
+- name: 🇭🇰 香港 A1 [TR]
+  type: trojan
+  server: 44c80ad4.cute.sma-dk.huawei-oss.cn
+  port: 16001
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇭🇰 香港 A2 [TR]
+  type: trojan
+  server: 44c80ad4.cute.sma-dk.huawei-oss.cn
+  port: 16002
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇭🇰 香港 A3 [TR]
+  type: trojan
+  server: 44c80ad4.cute.sma-dk.huawei-oss.cn
+  port: 16003
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇭🇰 香港 A4 [TR]
+  type: trojan
+  server: 44c80ad4.cute.sma-dk.huawei-oss.cn
+  port: 16004
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇭🇰 香港 A5 [TR]
+  type: trojan
+  server: 44c80ad4.cute.sma-dk.huawei-oss.cn
+  port: 16005
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇭🇰 香港 X1 | 专线
+  type: trojan
+  server: d40c3192.cute.sma-dk.huawei-oss.cn
+  port: 15001
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇭🇰 香港 X2 | 专线
+  type: trojan
+  server: d40c3192.cute.sma-dk.huawei-oss.cn
+  port: 15002
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇭🇰 香港 X3 | 专线
+  type: trojan
+  server: d40c3192.cute.sma-dk.huawei-oss.cn
+  port: 15003
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇯🇵 日本 A1 [TR]
+  type: trojan
+  server: f2c364d8.cute.sma-dk.huawei-oss.cn
+  port: 50501
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇯🇵 日本 A3 [TR]
+  type: trojan
+  server: f2c364d8.cute.sma-dk.huawei-oss.cn
+  port: 50503
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇯🇵 日本 A4 [TR]
+  type: trojan
+  server: f2c364d8.cute.sma-dk.huawei-oss.cn
+  port: 50504
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇯🇵 日本 X1 | 专线
+  type: trojan
+  server: a01h5fat.cute.sma-dk.huawei-oss.cn
+  port: 51001
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇯🇵 日本 X2 | 专线
+  type: trojan
+  server: a01h5fat.cute.sma-dk.huawei-oss.cn
+  port: 51002
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇯🇵 日本 X3 | 专线
+  type: trojan
+  server: a01h5fat.cute.sma-dk.huawei-oss.cn
+  port: 51003
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 A1 [TR]
+  type: trojan
+  server: y2g6p4m9.cute.sma-dk.huawei-oss.cn
+  port: 16011
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: true
+- name: 🇸🇬 新加坡 A2 [TR]
+  type: trojan
+  server: y2g6p4m9.cute.sma-dk.huawei-oss.cn
+  port: 16012
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 A3 [TR]
+  type: trojan
+  server: y2g6p4m9.cute.sma-dk.huawei-oss.cn
+  port: 16013
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 X1 | 专线
+  type: trojan
+  server: d40c3192.cute.sma-dk.huawei-oss.cn
+  port: 15011
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 X2 | 专线
+  type: trojan
+  server: d40c3192.cute.sma-dk.huawei-oss.cn
+  port: 15012
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇺🇸 美国 A1 [TR]
+  type: trojan
+  server: f2c364d8.cute.sma-dk.huawei-oss.cn
+  port: 50511
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: true
+- name: 🇺🇸 美国 A2 [TR]
+  type: trojan
+  server: f2c364d8.cute.sma-dk.huawei-oss.cn
+  port: 50512
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇺🇸 美国 A3 [TR]
+  type: trojan
+  server: f2c364d8.cute.sma-dk.huawei-oss.cn
+  port: 50513
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇺🇸 美国 A4 [TR]
+  type: trojan
+  server: f2c364d8.cute.sma-dk.huawei-oss.cn
+  port: 50514
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇺🇸 美国 X1 | 专线
+  type: trojan
+  server: 5e8cdac9.cute.sma-dk.huawei-oss.cn
+  port: 51011
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇺🇸 美国 X2 | 专线
+  type: trojan
+  server: 5e8cdac9.cute.sma-dk.huawei-oss.cn
+  port: 51012
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇺🇸 美国 X3 | 专线
+  type: trojan
+  server: 5e8cdac9.cute.sma-dk.huawei-oss.cn
+  port: 51013
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇺🇸 美国 Z1 | 专线
+  type: trojan
+  server: 5e8cdac9.cute.sma-dk.huawei-oss.cn
+  port: 52011
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇦🇪 阿联酋 A1
+  type: trojan
+  server: p1v88h5q.cute.sma-dk.huawei-oss.cn
+  port: 50544
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+- name: 🇿🇦 南非 A1
+  type: trojan
+  server: p1v88h5q.cute.sma-dk.huawei-oss.cn
+  port: 50631
+  password: b37e7120-7f9d-3761-b9a0-c6b11f777cc4
+  udp: true
+  sni: live.hwoss.cn
+  skip-cert-verify: false
+proxy-groups:
+- name: 🌏 东南亚/非洲业务
+  type: select
+  proxies:
+  - 🇯🇵 日本.D | 直连 | Japan East
+  - 🇭🇰 香港.D | 直连 | East Asia
+  - 🇸🇬 新加坡.D | 直连 | Southeast Asia
+  - 🇺🇸 美国.D | 直连 | West US
+  - 🇭🇰 香港 A1 [TR]
+  - 🇭🇰 香港 A2 [TR]
+  - 🇭🇰 香港 A3 [TR]
+  - 🇭🇰 香港 A4 [TR]
+  - 🇭🇰 香港 A5 [TR]
+  - 🇭🇰 香港 X1 | 专线
+  - 🇭🇰 香港 X2 | 专线
+  - 🇭🇰 香港 X3 | 专线
+  - 🇯🇵 日本 A1 [TR]
+  - 🇯🇵 日本 A3 [TR]
+  - 🇯🇵 日本 A4 [TR]
+  - 🇯🇵 日本 X1 | 专线
+  - 🇯🇵 日本 X2 | 专线
+  - 🇯🇵 日本 X3 | 专线
+  - 🇸🇬 新加坡 A1 [TR]
+  - 🇸🇬 新加坡 A2 [TR]
+  - 🇸🇬 新加坡 A3 [TR]
+  - 🇸🇬 新加坡 X1 | 专线
+  - 🇸🇬 新加坡 X2 | 专线
+  - 🇺🇸 美国 A1 [TR]
+  - 🇺🇸 美国 A2 [TR]
+  - 🇺🇸 美国 A3 [TR]
+  - 🇺🇸 美国 A4 [TR]
+  - 🇺🇸 美国 X1 | 专线
+  - 🇺🇸 美国 X2 | 专线
+  - 🇺🇸 美国 X3 | 专线
+  - 🇺🇸 美国 Z1 | 专线
+  - 🇦🇪 阿联酋 A1
+  - 🇿🇦 南非 A1
+- name: ⚡ 自动最快
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  interval: 600
+  proxies:
+  - 🇯🇵 日本.D | 直连 | Japan East
+  - 🇭🇰 香港.D | 直连 | East Asia
+  - 🇸🇬 新加坡.D | 直连 | Southeast Asia
+  - 🇺🇸 美国.D | 直连 | West US
+  - 🇭🇰 香港 A1 [TR]
+  - 🇭🇰 香港 A2 [TR]
+  - 🇭🇰 香港 A3 [TR]
+  - 🇭🇰 香港 A4 [TR]
+  - 🇭🇰 香港 A5 [TR]
+  - 🇭🇰 香港 X1 | 专线
+  - 🇭🇰 香港 X2 | 专线
+  - 🇭🇰 香港 X3 | 专线
+  - 🇯🇵 日本 A1 [TR]
+  - 🇯🇵 日本 A3 [TR]
+  - 🇯🇵 日本 A4 [TR]
+  - 🇯🇵 日本 X1 | 专线
+  - 🇯🇵 日本 X2 | 专线
+  - 🇯🇵 日本 X3 | 专线
+  - 🇸🇬 新加坡 A1 [TR]
+  - 🇸🇬 新加坡 A2 [TR]
+  - 🇸🇬 新加坡 A3 [TR]
+  - 🇸🇬 新加坡 X1 | 专线
+  - 🇸🇬 新加坡 X2 | 专线
+  - 🇺🇸 美国 A1 [TR]
+  - 🇺🇸 美国 A2 [TR]
+  - 🇺🇸 美国 A3 [TR]
+  - 🇺🇸 美国 A4 [TR]
+  - 🇺🇸 美国 X1 | 专线
+  - 🇺🇸 美国 X2 | 专线
+  - 🇺🇸 美国 X3 | 专线
+  - 🇺🇸 美国 Z1 | 专线
+  - 🇦🇪 阿联酋 A1
+  - 🇿🇦 南非 A1
+- name: 🤖 AI服务
+  type: select
+  proxies:
+  - 🇺🇸 美国.D | 直连 | West US
+  - 🇺🇸 美国 A1 [TR]
+  - 🇺🇸 美国 A2 [TR]
+  - 🇺🇸 美国 A3 [TR]
+  - 🇺🇸 美国 A4 [TR]
+  - 🇺🇸 美国 X1 | 专线
+  - 🇺🇸 美国 X2 | 专线
+  - 🇺🇸 美国 X3 | 专线
+  - 🇺🇸 美国 Z1 | 专线
+  - ⚡ 自动最快
+- name: 🐟 漏网之鱼
+  type: select
+  proxies:
+  - 🌏 东南亚/非洲业务
+  - DIRECT
+rules:
+- DOMAIN-SUFFIX,openai.com,🤖 AI服务
+- DOMAIN-SUFFIX,anthropic.com,🤖 AI服务
+- DOMAIN-KEYWORD,facebook,🌏 东南亚/非洲业务
+- DOMAIN-KEYWORD,whatsapp,🌏 东南亚/非洲业务
+- DOMAIN-KEYWORD,google,🌏 东南亚/非洲业务
+- GEOIP,CN,DIRECT
+- MATCH,🐟 漏网之鱼
